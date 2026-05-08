@@ -1,6 +1,10 @@
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Image from "next/image";
-
+import { motion } from "framer-motion";
+import { Arrow } from "radix-ui/internal";
+import { ArrowUpRight } from "lucide-react";
 const Hello = () => {
   return (
     <section className="px-4 md:px-8 py-6">
@@ -29,19 +33,37 @@ const Hello = () => {
           {/* Middle — headline + desc + cta */}
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
             <div className="flex flex-col gap-5 max-w-2xl">
-              <h1 className="text-4xl md:text-6xl font-semibold text-white leading-[1.1]">
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="text-4xl md:text-6xl font-semibold text-white leading-[1.1]"
+              >
                 Redefining What&apos;s <br className="hidden md:block" />
                 Possible in Construction
-              </h1>
-              <p className="text-white/65 text-sm md:text-base leading-relaxed max-w-md">
+              </motion.h1>
+
+              {/* Paragraph */}
+              <motion.p
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-white/65 text-sm md:text-base leading-relaxed max-w-md"
+              >
                 From concept to completion, our expert team ensures quality,
                 safety, and timely delivery for every project.
-              </p>
-              <div>
+              </motion.p>
+
+              {/* Button */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
                 <button className="bg-white text-black text-sm font-medium px-7 py-3.5 rounded-full flex items-center gap-2 hover:bg-white/90 transition-colors cursor-pointer w-fit">
-                  Get Started <span className="text-base">↗</span>
+                  Get Started <ArrowUpRight className="w-4 h-4" />
                 </button>
-              </div>
+              </motion.div>
             </div>
 
             {/* Bottom-right stats card */}
@@ -70,7 +92,7 @@ const Hello = () => {
                       />
                       <AvatarFallback className="text-xs bg-white/20 text-white">
                         U
-                      </AvatarFallback>
+                      </AvatarFallback>{" "}
                     </Avatar>
                   ))}
                 </div>
